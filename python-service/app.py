@@ -3,10 +3,6 @@ from similarity import get_image_embedding, cosine_similarity, similarity_percen
 
 app = Flask(__name__)
 
-@app.route("/", methods=["GET"])
-def home():
-    return
-
 @app.route("/similarity", methods=["POST"])
 def similarity():
     if "image" not in request.files:
@@ -27,4 +23,4 @@ def similarity():
     })
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001, debug=True)
+    app.run(host="0.0.0.0", port=5001)
