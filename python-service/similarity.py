@@ -22,7 +22,7 @@ def get_image_embedding(path: str):
     embedding = embedding / embedding.norm(dim=-1, keepdim=True)
     return embedding.cpu().numpy()[0]
 
-def consine_similarity(a, b):
+def cosine_similarity(a, b):
     return np.dot(a, b)
 
 def similarity_percent(sim):
