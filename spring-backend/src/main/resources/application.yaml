@@ -1,3 +1,7 @@
 spring:
   application:
     name: wooteco-game-app
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB

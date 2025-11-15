@@ -1,23 +1,26 @@
-import React, { useState } from "react";
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { UploadCard } from "@/components/UploadCard";
+import { useUpload } from "@/hooks/useUpload";
+import { uploadImage } from "@/api/upload";
 
 export default function Home() {
-  const [personImage, setPersonImage] = useState(null);
+  const { personImage, handleUpload } = useUpload();
 
-  const handleUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setPersonImage(file);
-  };
-
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!personImage) {
       alert("이미지를 업로드해주세요!");
       return;
     }
-    // TODO: 백엔드로 전송
-    console.log("업로드 이미지:", personImage);
+
+    try {
+      const result = await uploadImage(personImage);
+      console.log("서버 응답:", result);
+    } catch (err) {
+      console.error(err);
+      alert("업로드 실패");
+    }
   };
 
   return (
@@ -37,28 +40,7 @@ export default function Home() {
         </p>
 
         {/* Upload Section */}
-        <div className="flex justify-center w-full mt-8">
-          <Card className="h-64 w-80 border-2 border-dashed border-gray-300 hover:border-indigo-400 cursor-pointer transition">
-            {personImage ? (
-              <img
-                src={URL.createObjectURL(personImage)}
-                alt="person"
-                className="h-full w-full object-cover rounded-xl"
-              />
-            ) : (
-              <div className="flex flex-col items-center justify-center h-full">
-                <span className="text-gray-500 font-semibold">사람 이미지 업로드</span>
-                <span className="text-sm text-gray-400 mt-2">클릭하여 파일 선택</span>
-              </div>
-            )}
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={handleUpload}
-            />
-          </Card>
-        </div>
+        <UploadCard file={personImage} handleUpload={handleUpload} />
 
         {/* Submit Button */}
         <div className="mt-10">
