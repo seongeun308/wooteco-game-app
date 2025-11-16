@@ -1,12 +1,16 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { UploadCard } from "@/components/UploadCard";
 import { useUpload } from "@/hooks/useUpload";
 import { uploadImage } from "@/api/upload";
+import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { SimilarityContext } from "@/contexts/SimilarityContext";
 
 export default function Home() {
   const { personImage, handleUpload } = useUpload();
+  const navigate = useNavigate();
+  const { setResult } = useContext(SimilarityContext);
 
   const handleSubmit = async () => {
     if (!personImage) {
@@ -16,7 +20,17 @@ export default function Home() {
 
     try {
       const result = await uploadImage(personImage);
+      
       console.log("서버 응답:", result);
+
+      setResult({
+        userImage: URL.createObjectURL(personImage),
+        similarity: result.percent,
+        baseImage: result.baseImage,
+      });
+
+      navigate("/similarity");
+      
     } catch (err) {
       console.error(err);
       alert("업로드 실패");

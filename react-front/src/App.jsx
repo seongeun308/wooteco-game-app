@@ -1,12 +1,17 @@
 import HomePage from "./pages/HomePage";
+import SimilarityPage from "./pages/SimilarityPage";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { SimilarityProvider } from "@/contexts/SimilarityContext";
 
 function App() {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-      </Routes>
+      <SimilarityProvider>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/similarity" element={<SimilarityPage />} />
+        </Routes>
+      </SimilarityProvider>
     </Router>
   );
 }
