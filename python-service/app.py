@@ -5,11 +5,11 @@ app = Flask(__name__)
 
 @app.route("/similarity", methods=["POST"])
 def similarity():
-    if "image" not in request.files:
-        return jsonify({"error": "image is null"}), 400
+    if "user_image" not in request.files or "base_image" not in request.files:
+        return jsonify({"error": "user image or base image is null"}), 400
     
-    user_img_path = request.files["image"]
-    base_img_path = "./images/base_image.png"
+    user_img_path = request.files["user_image"]
+    base_img_path = request.files["base_image"]
 
     user_emb = get_image_embedding(user_img_path)
     base_emb = get_image_embedding(base_img_path)
