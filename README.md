@@ -32,3 +32,6 @@ Controller (REST API)
 ## 향후 업데이트 계획
 - [ ] AI 프로름트를 활용해 이미지 유사도에 대한 설명 추가
 - [ ] 우테코 유형 검사 도메인 추가
+
+## 기록
+https://velog.io/@makehelloworld/series/우테코-오픈-미션
